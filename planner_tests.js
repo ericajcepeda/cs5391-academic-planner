@@ -16,6 +16,7 @@ test('attachment validation rejects invalid contents, oversized files and too ma
     assert.throws(() => extras.validateAttachments([{name:'large',data:'A'.repeat(1398108)}]));
     assert.throws(() => extras.validateAttachments(Array(6).fill({name:'a',data:'YQ=='})));
 });
+//TC-
 test('progress counts completed and overdue work separately', () => {
     const result = extras.summary(tasks, '2026-11-22', now);
     assert.deepEqual(result, {total:4, completed:1, pending:3, today:3, week:3, overdue:1, percent:25});
@@ -46,6 +47,8 @@ test('day navigation crosses month and year boundaries', () => {
     assert.equal(calendar.shiftDay('2026-12-31', 1), '2027-01-01');
     assert.equal(calendar.shiftDay('2026-03-01', -1), '2026-02-28');
 });
+
+//TC-03
 const task = (title, dueTime, status = 'Not Started', course = 'CS 5391') => ({ title, dueDate: '2026-11-22', dueTime, status, course });
 const tasks = [task('Morning quiz', '09:00'), task('Evening project', '23:59'), task('Finished lab', '08:00', 'Complete'), task('Reading', '17:00', 'In Progress', 'English')];
 test('past and future deadlines on the same day are different', () => {
@@ -53,6 +56,8 @@ test('past and future deadlines on the same day are different', () => {
     assert.equal(rules.urgency(tasks[1], now), 'due-soon');
 });
 test('completed assignments are never overdue', () => assert.equal(rules.urgency(tasks[2], now), 'completed'));
+
+//TC-01 (verify with ERICA)
 test('four filters read the provided assignment list', () => {
     assert.equal(rules.filterTasks(tasks, 'all', '', '', now).length, 4);
     assert.deepEqual(rules.filterTasks(tasks, 'upcoming', '', '', now).map(t => t.title), ['Reading', 'Evening project']);
@@ -60,6 +65,8 @@ test('four filters read the provided assignment list', () => {
     assert.deepEqual(rules.filterTasks(tasks, 'completed', '', '', now).map(t => t.title), ['Finished lab']);
 });
 test('course and text search combine with status filters', () => assert.deepEqual(rules.filterTasks(tasks, 'upcoming', 'PROJECT', 'cs 5391', now).map(t => t.title), ['Evening project']));
+
+//TC-01 
 test('invalid dates and times are rejected', () => {
     assert.equal(rules.deadline('2026-02-30', '12:00'), null);
     assert.equal(rules.deadline('2026-11-22', '24:00'), null);
@@ -79,8 +86,17 @@ test('priority filter handles all three levels and older records', () => {
     assert.deepEqual(rules.filterTasks(records, 'all', '', '', now, 'medium').map(t => t.title), ['Finished lab']);
     assert.equal(rules.filterTasks(records, 'all', '', '', now, '').length, 3);
 });
+
+//TC-04
 test('priority combines with course, search and completion filters', () => {
     const records = [{ ...tasks[1], priority: 'High' }, { ...tasks[2], priority: 'High' }, { ...tasks[3], priority: 'Low' }];
     assert.deepEqual(rules.filterTasks(records, 'upcoming', 'project', 'CS 5391', now, 'high').map(t => t.title), ['Evening project']);
     assert.equal(rules.filterTasks(records, 'upcoming', 'project', 'CS 5391', now, 'low').length, 0);
+});
+
+//new tests
+//TC-22
+test("reoccuring assignments have correct weekly due dates across subsequent weeks", () => {
+    const records = extras.repeatTasks({key:'first',dueDate:'2026-11-28',subtasks:[{title:'Read',done:false}]}, 2, () => 'second');
+    assert.equal(records[1].dueDate, '2026-12-05');
 });
