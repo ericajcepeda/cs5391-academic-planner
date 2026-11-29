@@ -8,7 +8,7 @@ global.PlannerRules = rules;
 global.CalendarViews = calendar;
 const extras = require('./planner_extras.js');
 
-//TC-26
+//TC-09
 test('attachment backup retains file contents and reports decoded size', () => {
     const record = {key:'a',title:'Reading',dueDate:'2026-11-22',dueTime:'23:59',attachments:[{name:'reading.txt',data:'SGVsbG8='}]};
     assert.deepEqual(extras.importRecords([record])[0].attachments,[{name:'reading.txt',data:'SGVsbG8=',size:5}]);
@@ -95,7 +95,7 @@ test('invalid dates and times are rejected', () => {
 test('validation rejects blank titles and missing dates and times', () => assert.deepEqual(Object.keys(rules.validate({ title: '  ', dueDate: '', dueTime: '' })), ['title', 'dueDate', 'dueTime']));
 
 //TC-29
-test('', () => assert.deepEqual(rules.validate({ title: 'Missed quiz', dueDate: '2026-11-01', dueTime: '23:59' }), {}));
+test('valid overdue assignments can be entered to track missed work', () => assert.deepEqual(rules.validate({ title: 'Missed quiz', dueDate: '2026-11-01', dueTime: '23:59' }), {}));
 
 //TC-05
 test('deadline ordering does not mutate the original list', () => {
