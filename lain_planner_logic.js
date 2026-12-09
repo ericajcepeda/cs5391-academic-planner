@@ -460,8 +460,11 @@ function timezoneestablish(){
                 const originalzone = localStorage.getItem('timezone');
                 //make string
                 const originalstamp = originaldate + " " + originaltime + ":00 " + originalzone;
+                console.log(originalstamp)
                 const utcver = new Date(originalstamp).toISOString(); //error with push
+                const utcverdate = new Date(originalstamp); //error with push
                 console.log(utcver)
+                console.log(utcverdate)
 
             }
         }
