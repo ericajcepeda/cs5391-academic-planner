@@ -102,6 +102,7 @@ const sampletask2 = new Task(
 
 //(these are used in the task list)
 
+
 //task list:
 let tasks = [
     sampletask1, sampletask2
@@ -440,6 +441,32 @@ demoDataButton.addEventListener("click", function(){
 //LETS GET THIS PARTY STARTED! 
 // Initial display is triggered by planner_logic.js after the hooks are configured.
 
+function timezoneestablish(){
+    //find user timezone
+    let date = new Date();
+    let currentzone = date.getTimezoneOffset()
+//https://www.geeksforgeeks.org/javascript/javascript-date-gettimezoneoffset-method/
+//this pull the users current timezone (eg. 300)
+    if (localStorage.getItem('timezone') === null) { //check if a timezone has been recorded previously
+        localStorage.setItem("timezone", JSON.stringify(currentzone)); //local storage adds the time zone for the first time
+}
+    else {
+        if (localStorage.getItem('timezone') != currentzone){ //the dates of the tasks will need to be adjusted
+            const tasklist = pullstoredlist();
+            for (const task of tasklist){
+                //pull time and date, turn them into strings
+                const originaldate = task.dueDate;
+                const originaltime = task.dueTime;
+                const originalzone = localstorage.getItem('timezone');
+                //make string
+                const originalstamp = originaldate + " " + originaltime + " " + originalzone;
+                const utcver = new Date(orginalstamp).toISOString();
+                console.log(utcver)
+
+            }
+        }
+}
+}
 
 
 function loadbuttons(){

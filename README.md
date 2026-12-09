@@ -30,13 +30,16 @@ https://stackoverflow.com/questions/3547035/getting-html-form-values
 
 https://www.w3schools.com/howto/tryit.asp?filename=tryhow_css_pill_button
 
-References for Moment module 
-
-https://stackoverflow.com/questions/19957308/subtract-1-week-from-current-date-javascript
-
-https://momentjs.com/
-
 https://stackoverflow.com/questions/5767325/how-can-i-remove-a-specific-item-from-an-array-in-javascript
+
+https://stackoverflow.com/questions/1091372/getting-the-clients-time-zone-and-offset-in-javascript 
+
+https://www.geeksforgeeks.org/javascript/javascript-date-gettimezoneoffset-method/
+
+
+References for Moment module:
+https://stackoverflow.com/questions/19957308/subtract-1-week-from-current-date-javascript
+https://momentjs.com/
 
 
 ### Erica Cepeda's Sources
