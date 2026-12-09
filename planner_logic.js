@@ -3,7 +3,7 @@
 import { initKey, addTask, taskFromForm, updateTasks, pullstoredlist, displayTasks,
     updateTaskQuantity, find_start_date, formatDate, displayWeekHeading,
     configurePlanner, currentWeek, setCurrentWeek, form, filterButtons, taskList,
-    calendarGrid, prevWeekButton, nextWeekButton, weekTabs } from './lain_planner_logic.js';
+    calendarGrid, prevWeekButton, nextWeekButton, weekTabs, timezoneestablish } from './lain_planner_logic.js';
 const rules = PlannerRules;
 const byId = id => document.getElementById(id);
 const editor = byId('task-editor');
@@ -460,6 +460,7 @@ function decorateCalendarTask(entry, task) {
 }
 
 function refreshPlanner() {
+    timezoneestablish();
     const tasks = pullstoredlist();
     updateCourseOptions(tasks);
     const summary = PlannerExtras.summary(tasks, CalendarViews.key(new Date()));

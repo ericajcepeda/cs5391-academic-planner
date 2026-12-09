@@ -495,4 +495,4 @@ export { Task, initKey, updateTaskQuantity, demodatecalc, updateTasks, addTask,
     taskFromForm, pullstoredlist, displayTasks, find_start_date, find_end_week,
     formatDate, displayWeekHeading, displayCalendar, loadbuttons,
     configurePlanner, setCurrentWeek, currentWeek, form, filterButtons, taskList,
-    calendarGrid, prevWeekButton, nextWeekButton, weekTabs };
+    calendarGrid, prevWeekButton, nextWeekButton, weekTabs, timezoneestablish };
