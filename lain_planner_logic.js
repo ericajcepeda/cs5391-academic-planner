@@ -441,17 +441,29 @@ demoDataButton.addEventListener("click", function(){
 //LETS GET THIS PARTY STARTED! 
 // Initial display is triggered by planner_logic.js after the hooks are configured.
 
+//I was going to create a function to do the math to build the timezone format that is
+//accepted by Date, but it proved easier to just make a table
 function timezoneestablish(){
     //find user timezone
     let date = new Date();
-    let currentzone = date.getTimezoneOffset()
-//https://www.geeksforgeeks.org/javascript/javascript-date-gettimezoneoffset-method/
-//this pull the users current timezone (eg. 300)
+    const initialcurrentzone = date.getTimezoneOffset()
+    let sign = "-"; //the signs are flip flopped with utc
+    let absoluteval =0;
+    if (date.getTimezoneOffset() <= 0){
+        sign = "+";
+        absoluteval = initialcurrentzone * -1;
+    }
+    //utc only accepts signed hhmm format
+    const hours = Math.floor(absoluteval / 60); //this is used to see how many hours (not including minutes)
+    const stringhours = String(hours).padStart(2,"0");//adding 00s to meet 2 characters long
+    const minutes = String(absoluteval % 60).padStart(2, "0"); //same, making it two characters long
+    const timezonestring = sign + hours + minutes
+
     if (localStorage.getItem('timezone') === null) { //check if a timezone has been recorded previously
-        localStorage.setItem("timezone", JSON.stringify(currentzone)); //local storage adds the time zone for the first time
+        localStorage.setItem("timezone", JSON.stringify(timezonestring)); //local storage adds the time zone for the first time
 }
     else {
-        if (localStorage.getItem('timezone') != currentzone){ //the dates of the tasks will need to be adjusted
+        if (localStorage.getItem('timezone') != timezonestring){ //the dates of the tasks will need to be adjusted
             const tasklist = pullstoredlist();
             for (const task of tasklist){
                 //pull time and date, turn them into strings
@@ -459,7 +471,7 @@ function timezoneestablish(){
                 const originaltime = task.dueTime;
                 const originalzone = localStorage.getItem('timezone');
                 //make string
-                const originalstamp = originaldate + " " + originaltime + ":00 " + originalzone;
+                const originalstamp = originaldate + "T" + originaltime + ":00 " + originalzone;
                 console.log(originalstamp)
                 const utcver = new Date(originalstamp).toISOString(); //error with push
                 const utcverdate = new Date(originalstamp); //error with push
