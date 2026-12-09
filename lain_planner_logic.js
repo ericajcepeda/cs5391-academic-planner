@@ -453,7 +453,7 @@ function timezoneestablish(){
         sign = "+";
         absoluteval = initialcurrentzone * -1;
     }
-    //utc only accepts signed hhmm format
+    //utc only accepts signed hhmm format (check)
     const hours = Math.floor(absoluteval / 60); //this is used to see how many hours (not including minutes)
     const stringhours = String(hours).padStart(2,"0");//adding 00s to meet 2 characters long
     const minutes = String(absoluteval % 60).padStart(2, "0"); //same, making it two characters long
