@@ -473,10 +473,10 @@ function timezoneestablish(){
                 //make string
                 const originalstamp = originaldate + "T" + originaltime + ":00 " + originalzone;
                 console.log(originalstamp)
-                const utcver = new Date(originalstamp).toISOString(); //error with push
                 const utcverdate = new Date(originalstamp); //error with push
-                console.log(utcver)
                 console.log(utcverdate)
+                console.log(utcver)
+                const utcver = new Date(originalstamp).toISOString(); //error with push
 
             }
         }
