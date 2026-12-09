@@ -448,7 +448,7 @@ function timezoneestablish(){
     let date = new Date();
     const initialcurrentzone = date.getTimezoneOffset()
     let sign = "-"; //the signs are flip flopped with utc
-    let absoluteval =0;
+    let absoluteval = initialcurrentzone;
     if (date.getTimezoneOffset() <= 0){
         sign = "+";
         absoluteval = initialcurrentzone * -1;
