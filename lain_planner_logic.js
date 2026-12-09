@@ -457,7 +457,7 @@ function timezoneestablish(){
     const hours = Math.floor(absoluteval / 60); //this is used to see how many hours (not including minutes)
     const stringhours = String(hours).padStart(2,"0");//adding 00s to meet 2 characters long
     const minutes = String(absoluteval % 60).padStart(2, "0"); //same, making it two characters long
-    const timezonestring = sign + hours + minutes
+    const timezonestring = sign + stringhours + minutes;
 
     if (localStorage.getItem('timezone') === null) { //check if a timezone has been recorded previously
         localStorage.setItem("timezone", JSON.stringify(timezonestring)); //local storage adds the time zone for the first time
