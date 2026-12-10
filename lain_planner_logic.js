@@ -489,8 +489,10 @@ function timezoneestablish(){
                 console.log(newtime);
                 task.dueDate = newdate;
                 task.dueTime = newtime;
-
             }
+            updateTasks();
+            localStorage.setItem("timezone", JSON.stringify(timezonestring)); //local storage adds the time zone for the first time
+
         }
 }
 }
