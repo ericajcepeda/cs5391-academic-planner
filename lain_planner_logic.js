@@ -484,11 +484,14 @@ function timezoneestablish(){
                 const localtime = utcver.toLocaleString('en-US', { timeZone: longtimezone });
                 console.log(localtime);
                 const newdate = stringutc.slice(0,10);
-                const newtime = stringutc.slice(12,16);
+                const newtime = stringutc.slice(11,16);
                 console.log(newdate);
                 console.log(newtime);
+                console.log(task);
                 task.dueDate = newdate;
                 task.dueTime = newtime;
+                console.log(task);
+
             }
             updateTasks(tasklist);
             localStorage.setItem("timezone", JSON.stringify(timezonestring)); //local storage adds the time zone for the first time
