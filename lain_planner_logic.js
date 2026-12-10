@@ -470,6 +470,7 @@ function timezoneestablish(){
                 const originaldate = task.dueDate;
                 const originaltime = task.dueTime;
                 const originalzone = localStorage.getItem('timezone');
+                const cleanedzone = originalzone.replaceAll('"',''); //rectifying strange error
                 //make string
                 const originalstamp = `${originaldate}T${originaltime}:00${originalzone}`
                 console.log(originalstamp)
