@@ -478,7 +478,16 @@ function timezoneestablish(){
                 console.log(utcverdate)
                 const utcver = new Date(originalstamp).toISOString(); //error with push
                 console.log(utcver)
-
+                const longtimezone = Intl.DateTimeFormat().resolvedOptions().timeZone
+                //the easiest way unfortunately is to use the long timezone I think
+                const localtime = utcver.toLocaleString('en-US', { timeZone: longtimezone });
+                console.log(localtime);
+                const newdate = str.slice(0,10);
+                const newtime = str.slice(12,16);
+                console.log(newdate);
+                console.log(newtime);
+                task.dueDate = newdate;
+                task.dueTime = newtime;
 
             }
         }
