@@ -476,8 +476,9 @@ function timezoneestablish(){
                 console.log(originalstamp)
                 const utcverdate = new Date(originalstamp); //error with push
                 console.log(utcverdate)
-                console.log(utcver)
                 const utcver = new Date(originalstamp).toISOString(); //error with push
+                console.log(utcver)
+
 
             }
         }
