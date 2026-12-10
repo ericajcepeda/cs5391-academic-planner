@@ -464,8 +464,8 @@ function timezoneestablish(){
 }
     else {
         if (localStorage.getItem('timezone') != timezonestring){ //the dates of the tasks will need to be adjusted
-            const tasklist = pullstoredlist();
-            for (const task of tasklist){
+            let tasklist = pullstoredlist();
+            for (let task of tasklist){
                 //pull time and date, turn them into strings
                 const originaldate = task.dueDate;
                 const originaltime = task.dueTime;
