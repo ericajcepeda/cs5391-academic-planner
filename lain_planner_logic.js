@@ -470,7 +470,8 @@ function timezoneestablish(){
     
     else {
         const originalzone = localStorage.getItem('timezone');
-        const cleanedzone = originalzone.replaceAll('"',''); //rectifying strange error
+        const isoZone = originalzone.replaceAll('"',''); //rectifying strange error
+        const cleanedzone = isoZone.replace(/^([+-]\d{2})(\d{2})$/, '$1:$2');
         if (cleanedzone != timezonestring){ //the dates of the tasks will need to be adjusted
             //BUT WAIT 
             const x = localStorage.getItem('regionname')
@@ -492,17 +493,21 @@ function timezoneestablish(){
                 //pull time and date, turn them into strings
                 const originaldate = task.dueDate;
                 const originaltime = task.dueTime;
-                const fivechartime = String(originaltime).padStart(5,"0");//adding 00s to meet 2 characters long
+                const fivechartime = String(originaltime).padStart(5,"0");//
                 
                 //make string
                 const originalstamp = `${originaldate}T${fivechartime}:00${cleanedzone}`
-                const utcver = new Date(originalstamp).toISOString(); //error with push
+                console.log(originalstamp)
+                const utcver = new Date(originalstamp); //error with push
                 const stringutc = String(utcver);
+                console.log(stringutc)
                 const longtimezone = Intl.DateTimeFormat().resolvedOptions().timeZone
                 //the easiest way unfortunately is to use the long timezone I think
-                const localtime = utcver.toLocaleString('en-US', { timeZone: longtimezone });
-                const newdate = stringutc.slice(0,10);
-                const newtime = stringutc.slice(11,16);
+                const localtime = utcver.toLocaleString('sv-SE', { timeZone: longtimezone });
+                const strlocaltime = String(localtime)
+                console.log(strlocaltime)
+                const newdate = strlocaltime.slice(0,10);
+                const newtime = strlocaltime.slice(11,16);
                 task.dueDate = newdate;
                 task.dueTime = newtime;
             }
