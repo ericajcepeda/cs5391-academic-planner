@@ -494,7 +494,7 @@ function timezoneestablish(){
                 console.log(task);
 
             }
-            updateTasks(tasklist);
+            localStorage.setItem("tasks", JSON.stringify(tasklist)); //local storage only holds strings
             localStorage.setItem("timezone", JSON.stringify(timezonestring)); //local storage adds the time zone for the first time
 
         }
