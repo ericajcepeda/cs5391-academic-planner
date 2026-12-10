@@ -474,27 +474,18 @@ function timezoneestablish(){
                 const cleanedzone = originalzone.replaceAll('"',''); //rectifying strange error
                 //make string
                 const originalstamp = `${originaldate}T${fivechartime}:00${cleanedzone}`
-                console.log(originalstamp)
-                const utcverdate = new Date(originalstamp); //error with push
-                console.log(utcverdate)
                 const utcver = new Date(originalstamp).toISOString(); //error with push
-                console.log(utcver)
                 const stringutc = String(utcver);
                 const longtimezone = Intl.DateTimeFormat().resolvedOptions().timeZone
                 //the easiest way unfortunately is to use the long timezone I think
                 const localtime = utcver.toLocaleString('en-US', { timeZone: longtimezone });
-                console.log(localtime);
                 const newdate = stringutc.slice(0,10);
                 const newtime = stringutc.slice(11,16);
-                console.log(newdate);
-                console.log(newtime);
-                console.log(task);
                 task.dueDate = newdate;
                 task.dueTime = newtime;
-                console.log(task);
 
             }
-            localStorage.setItem("tasks", JSON.stringify(tasklist)); //local storage only holds strings
+            localStorage.setItem("tasks", JSON.stringify(tasklist)); //do not use update, infinite loop
             localStorage.setItem("timezone", JSON.stringify(timezonestring)); //local storage adds the time zone for the first time
 
         }
