@@ -443,6 +443,7 @@ demoDataButton.addEventListener("click", function(){
 
 //I was going to create a function to do the math to build the timezone format that is
 //accepted by Date, but it proved easier to just make a table
+
 function timezoneestablish(){
     //find user timezone
     let date = new Date();
@@ -459,19 +460,40 @@ function timezoneestablish(){
     const minutes = String(absoluteval % 60).padStart(2, "0"); //same, making it two characters long
     const timezonestring = sign + stringhours + minutes;
 
+    
+    const currentregionname = Intl.DateTimeFormat().resolvedOptions().timeZone; //check region name
+
     if (localStorage.getItem('timezone') === null) { //check if a timezone has been recorded previously
         localStorage.setItem("timezone", JSON.stringify(timezonestring)); //local storage adds the time zone for the first time
+        localStorage.setItem('regionname', JSON.stringify(currentregionname));
 }
+    
     else {
-        if (localStorage.getItem('timezone') != timezonestring){ //the dates of the tasks will need to be adjusted
+        const originalzone = localStorage.getItem('timezone');
+        const cleanedzone = originalzone.replaceAll('"',''); //rectifying strange error
+        if (cleanedzone != timezonestring){ //the dates of the tasks will need to be adjusted
+            //BUT WAIT 
+            const x = localStorage.getItem('regionname')
+            const cleanedregion = x.replaceAll('"','')
+            if (cleanedregion == currentregionname){
+                localStorage.setItem("timezone", JSON.stringify(timezonestring)); //local storage CHANGE OFFSET ONLY
+            //daylight savings check
+            //if the offsets do not match, first 
+            //check NAMED timezone. 
+            //if these do match (ex. America/New York == America/New York) but the offset doesnt
+            //just change the offset value in the local storage, but not the task values since
+            //most people have deadlines that account for daylight savings (ex. if i say its due tomorrow at 3 AM, that is not affected by daylight savings)
+            //but it DOES affect the offset when you try to translate it to a third place, so you need that changed still
+            //eg. if 3AM new york time is in the summer, it is 13 hours off from Tokyo, not 12
+            }
+            else{
             let tasklist = pullstoredlist();
             for (let task of tasklist){
                 //pull time and date, turn them into strings
                 const originaldate = task.dueDate;
                 const originaltime = task.dueTime;
                 const fivechartime = String(originaltime).padStart(5,"0");//adding 00s to meet 2 characters long
-                const originalzone = localStorage.getItem('timezone');
-                const cleanedzone = originalzone.replaceAll('"',''); //rectifying strange error
+                
                 //make string
                 const originalstamp = `${originaldate}T${fivechartime}:00${cleanedzone}`
                 const utcver = new Date(originalstamp).toISOString(); //error with push
@@ -483,12 +505,13 @@ function timezoneestablish(){
                 const newtime = stringutc.slice(11,16);
                 task.dueDate = newdate;
                 task.dueTime = newtime;
-
             }
+        
             localStorage.setItem("tasks", JSON.stringify(tasklist)); //do not use update, infinite loop
             localStorage.setItem("timezone", JSON.stringify(timezonestring)); //local storage adds the time zone for the first time
-
+        
         }
+}
 }
 }
 
