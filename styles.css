@@ -43,8 +43,16 @@ a{color:var(--maroon)}
 .button{border-radius:9px;border:1px solid var(--border);padding:11px 15px;font-size:13px;font-weight:700;white-space:nowrap;min-height:41px}
 .button-primary{background:var(--maroon);border-color:var(--maroon);color:#fff}
 .button-primary:hover{background:#3f0f11}
-.button-secondary{background:var(--dark-gold);border-color:var(--dark-gold);color:white}
-.button-secondary:hover{background:#917948}
+.button-secondary {
+  background: var(--dark-gold);
+  border-color: var(--dark-gold);
+  color: var(--maroon);
+}
+
+.button-secondary:hover {
+  background: #917948;
+  color: #ffffff;
+}
 .button-outline{background:transparent;color:var(--maroon)}
 .button-outline:hover{background:var(--soft-gold)}
 .status-notice{display:flex;gap:8px;align-items:center;border:1px solid var(--border);border-left:4px solid var(--dark-gold);border-radius:10px;background:#fff;padding:12px 16px;color:#5f4f46;font-size:12px;margin-bottom:18px}
