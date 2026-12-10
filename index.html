@@ -25,14 +25,21 @@
       <a class="hub-link" href="https://zaeroni.github.io/student-resource-navigator/student-success-hub/">← Back to Hub</a>
     </div>
   </header>
-  <main id="main" class="shell">
-    <div class="page-intro">
+ <main id="main" class="shell">
+  <h1 class="sr-only">Academic Planner</h1>
+  <div class="page-intro">
       <div class="intro-actions">
         <button class="button button-secondary" type="button" id="sample-button"  title="sample data load">Load Sample Data</button>
         <button class="button button-outline" type="button" id="reset-button">Reset</button>
         <button class="button button-outline" type="button" id="export-tasks">Export</button>
         <button class="button button-outline" type="button" id="import-tasks">Import</button>
-        <input type="file" id="import-file" accept=".json,application/json" hidden>
+        <input
+  type="file"
+  id="import-file"
+  accept=".json,application/json"
+  aria-label="Import planner data from JSON file"
+  hidden
+>
       </div>
     </div>
     <section class="card progress-panel" aria-labelledby="progress-heading">
