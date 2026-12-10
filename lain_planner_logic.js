@@ -469,6 +469,7 @@ function timezoneestablish(){
                 //pull time and date, turn them into strings
                 const originaldate = task.dueDate;
                 const originaltime = task.dueTime;
+                const fivechartime = String(originaltime).padStart(5,"0");//adding 00s to meet 2 characters long
                 const originalzone = localStorage.getItem('timezone');
                 const cleanedzone = originalzone.replaceAll('"',''); //rectifying strange error
                 //make string
