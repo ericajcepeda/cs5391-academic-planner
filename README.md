@@ -15,6 +15,16 @@ The project uses the Agile methodology with three development sprints.
 ## Project Management
 Tasks, milestones, and progress are tracked through our [Jira Project Board](https://ericajcepeda.atlassian.net/jira/software/projects/KAN/boards/1).
 
+## Set Up & Launch 
+Integrated build runs using documented setup instructions: 
+
+1. To set up the Academic Planner, deploy a webpage using all included files from main branch of the GitHub repository. Then, to use the planner, visit the link where the webpage has been deployed.  
+ 
+2. To get started using the Academic Planner, visit https://ericajcepeda.github.io/cs5391-academic-planner/  
+ 
+3. You will be presented with an unfilled calendar, set to week view by default. As you add tasks, they will populate the dates corresponding to the set due dates. 
+ 
+4. To view example tasks, click the gold "load sample tasks" button in the top right corner. Doing so will add two example assignments to your calendar, with their due dates set to your current date and two days in the future.
 
 ### Sources
 #### Lain Bowman's Sources (Backend)
