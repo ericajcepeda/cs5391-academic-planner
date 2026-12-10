@@ -472,7 +472,7 @@ function timezoneestablish(){
                 const originalzone = localStorage.getItem('timezone');
                 const cleanedzone = originalzone.replaceAll('"',''); //rectifying strange error
                 //make string
-                const originalstamp = `${originaldate}T${originaltime}:00${originalzone}`
+                const originalstamp = `${originaldate}T${originaltime}:00${cleanedzone}`
                 console.log(originalstamp)
                 const utcverdate = new Date(originalstamp); //error with push
                 console.log(utcverdate)
