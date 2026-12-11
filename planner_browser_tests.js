@@ -20,6 +20,14 @@ const server = http.createServer((req, res) => {
         await page.goto(`http://127.0.0.1:${server.address().port}/`);
         page.once('dialog', dialog => dialog.dismiss());
         await page.locator('#sample-button').click();
+        //New test for timezones
+        const timezone = await page.evaluate(() =>
+        localStorage.getItem('timezone'));
+        const region = await page.evaluate(() =>
+        localStorage.getItem('regionname'));
+        assert(region!=null);
+        assert(timezone!=null);
+
         assert.equal(await page.locator('.task-card').count(), 0);
         page.once('dialog', dialog => dialog.accept());
         await page.locator('#sample-button').click();
@@ -80,3 +88,5 @@ const server = http.createServer((req, res) => {
         console.log('PASS: browser CRUD, validation, persistence, filters, navigation, confirmations, mobile width, and no JS errors.');
     } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });
+//new test for timezones
+
